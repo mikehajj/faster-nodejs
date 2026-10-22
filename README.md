@@ -6,8 +6,10 @@ Node.js on top of `mikehajj/faster-nginx` (Ubuntu 24.04 + nginx + certbot).
 - `mikehajj/faster-nginx:latest`
 
 ### Packages
-- Node.js 20.x (NodeSource)
+- Node.js 20.19.6 (official nodejs.org build, same release as `node:20.19`)
 - npm
+- corepack, with Yarn 1.22.22
+- build-essential, python3, g++, make, libatomic1
 - iputils-ping
 
 ### Image
