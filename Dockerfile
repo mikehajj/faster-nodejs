@@ -2,6 +2,7 @@ FROM mikehajj/faster-nginx:latest
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV NODE_ENV=production
+# EC-3742: rebuild on patched faster-nginx (NGINX2Root / USN-9159-1).
 # Same release as the official node:20.19 image (20.19.6).
 ENV NODE_VERSION=20.19.6
 # Yarn classic shipped by node:20.19; activated through corepack.

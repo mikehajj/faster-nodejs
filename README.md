@@ -11,10 +11,13 @@ Node.js on top of `mikehajj/faster-nginx` (Ubuntu 24.04 + nginx + certbot).
 - corepack, with Yarn 1.22.22
 - build-essential, python3, g++, make, libatomic1
 - iputils-ping
+- Nginx via `faster-nginx` (NGINX2Root / EC-3742 security rebuild)
 
 ### Image
 ```
 mikehajj/faster-nodejs:latest
+mikehajj/faster-nodejs:noble
+mikehajj/faster-nodejs:24.04
 ```
 
 ### Build

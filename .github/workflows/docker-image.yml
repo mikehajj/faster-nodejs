@@ -15,10 +15,18 @@ jobs:
     steps:
     - uses: actions/checkout@v3
     - name: Build the Docker image
-      run: docker build . --tag mikehajj/faster-nodejs:latest
+      run: |
+        docker build . \
+          --tag mikehajj/faster-nodejs:latest \
+          --tag mikehajj/faster-nodejs:noble \
+          --tag mikehajj/faster-nodejs:24.04
     - name: Login to Docker
       run: docker login --username mikehajj --password $docker_pwd
       env: 
         docker_pwd: ${{ secrets.DOCKER_PWD }}
     - name: Push Image to Docker Hub
-      run: docker push mikehajj/faster-nodejs:latest
+      if: github.event_name == 'push'
+      run: |
+        docker push mikehajj/faster-nodejs:latest
+        docker push mikehajj/faster-nodejs:noble
+        docker push mikehajj/faster-nodejs:24.04
