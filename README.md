@@ -8,7 +8,7 @@ Node.js on top of `mikehajj/faster-nginx` (Ubuntu 24.04 + nginx + certbot).
 ### Packages
 - Node.js **26.15.1** (official nodejs.org build; CVE-2026-143945 floor — build fails below this)
 - npm
-- corepack, with Yarn 1.22.22
+- Yarn 1.22.22 (npm global; Node 26 no longer ships corepack)
 - build-essential, python3, g++, make, libatomic1
 - iputils-ping
 - Nginx via `faster-nginx` (NGINX2Root / EC-3742)
