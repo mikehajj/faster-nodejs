@@ -2,10 +2,9 @@ FROM mikehajj/faster-nginx:latest
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV NODE_ENV=production
-# EC-3742: rebuild on patched faster-nginx (NGINX2Root / USN-9159-1).
-# Same release as the official node:20.19 image (20.19.6).
-ENV NODE_VERSION=20.19.6
-# Yarn classic shipped by node:20.19; activated through corepack.
+# Official nodejs.org 26.15.1 (CVE-2026-143945 floor). Same release as node:26.15.1.
+ENV NODE_VERSION=26.15.1
+# Yarn classic via corepack.
 ENV YARN_VERSION=1.22.22
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
@@ -39,6 +38,7 @@ RUN echo "Installing Node.JS ${NODE_VERSION} ..." \
  && npm -v \
  && corepack --version \
  && yarn -v \
+ && node -e 'const [a,b,c]=process.versions.node.split(".").map(Number); if (a<26 || (a===26 && (b<15 || (b===15 && c<1)))) { console.error("Node "+process.versions.node+" below 26.15.1 (CVE-2026-143945)"); process.exit(1) }' \
  && rm -rf /var/lib/apt/lists/*
 
 RUN echo "===============================================" \

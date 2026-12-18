@@ -6,22 +6,22 @@ Node.js on top of `mikehajj/faster-nginx` (Ubuntu 24.04 + nginx + certbot).
 - `mikehajj/faster-nginx:latest`
 
 ### Packages
-- Node.js 20.19.6 (official nodejs.org build, same release as `node:20.19`)
+- Node.js **26.15.1** (official nodejs.org build; CVE-2026-143945 floor — build fails below this)
 - npm
 - corepack, with Yarn 1.22.22
 - build-essential, python3, g++, make, libatomic1
 - iputils-ping
-- Nginx via `faster-nginx` (NGINX2Root / EC-3742 security rebuild)
+- Nginx via `faster-nginx` (NGINX2Root / EC-3742)
 
 ### Image
 ```
 mikehajj/faster-nodejs:latest
-mikehajj/faster-nodejs:noble
-mikehajj/faster-nodejs:24.04
+mikehajj/faster-nodejs:26.15.1
+mikehajj/faster-nodejs:26
 ```
 
 ### Build
-Build and push `faster-ubuntu` → `faster-nginx` first, then:
+Build and push `faster-nginx` first. Prefer CI on `master`. Local build only if the operator asks:
 
 ```bash
 docker build -t mikehajj/faster-nodejs:latest .
